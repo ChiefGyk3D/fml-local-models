@@ -240,7 +240,7 @@ class Workflows(unittest.TestCase):
         for job, perms in expected.items():
             for perm in perms:
                 self.assertIn("`" + perm + "`", doc, (job, perm))
-        self.assertIn("issue 227", doc)
+        self.assertIn("tracked in the maintainer's own tracker", doc)
         self.assertIn("accepted residual", doc.lower())
 
     def test_the_permission_parser_bites(self):

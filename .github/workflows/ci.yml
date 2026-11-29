@@ -12,11 +12,12 @@ permissions: {}
 
 jobs:
   ci:
-    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/python-ci.yml@0e0cef39590d96f7c10217b969ab413e88d72024 # v1.39.0
+    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/python-ci.yml@5c1a813d8ad21adf845d221c59d17ce9406d5e53 # v1.41.0
     # the reusable workflow's coverage job asks for id-token, so the caller must grant it (no Codecov or Doppler is configured)
     permissions:
       contents: read
       id-token: write
+      pull-requests: read
     with:
       python-versions: '["3.11", "3.13"]'
       install-command: python -m pip --version
@@ -29,7 +30,7 @@ jobs:
       docker-build: false
 
   security:
-    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/security.yml@0e0cef39590d96f7c10217b969ab413e88d72024 # v1.39.0
+    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/security.yml@5c1a813d8ad21adf845d221c59d17ce9406d5e53 # v1.41.0
     # exactly what the reusable workflow's jobs request, and nothing more: code scanning uploads (CodeQL, gitleaks, Semgrep) need
     # security-events, the dependency-review summary needs pull-requests, and its Snyk and Scorecard jobs declare id-token
     # (both are switched off here, but a called workflow that asks for more than its caller grants fails to start)
@@ -51,7 +52,7 @@ jobs:
     name: CI green
     if: always()
     needs: [ci, security]
-    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/ci-gate.yml@0e0cef39590d96f7c10217b969ab413e88d72024 # v1.39.0
+    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/ci-gate.yml@5c1a813d8ad21adf845d221c59d17ce9406d5e53 # v1.41.0
     permissions: {}
     with:
       needs-json: ${{ toJSON(needs) }}

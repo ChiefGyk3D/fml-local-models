@@ -231,7 +231,7 @@ class Workflows(unittest.TestCase):
 
     def test_the_workflow_permissions_equal_the_documented_list(self):
         # a change to any permission is a deliberate edit of this table AND of docs/CI.md
-        expected = {"ci": {"contents: read", "id-token: write"},
+        expected = {"ci": {"contents: read", "pull-requests: read", "id-token: write"},
                     "security": {"actions: read", "contents: read", "security-events: write", "pull-requests: write", "id-token: write"},
                     "gate": set()}
         got = workflow_permissions(self.workflows()["ci.yml"])

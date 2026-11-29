@@ -10,7 +10,7 @@
 * `ci-gate.yml` provides the final job named `CI green`, green only when both the CI job and the security job succeeded. Require that check in branch protection.
 
 The workflow holds no secret and passes none. Permissions: the top level grants nothing; each caller job grants only what the reusable workflow's jobs request.
-* CI job: `contents: read` and `id-token: write` (its coverage job declares `id-token`; no Codecov or Doppler is configured).
+* CI job: `contents: read`, `pull-requests: read` (GYST v1.41.0 classify jobs read the changed-file list) and `id-token: write` (its coverage job declares `id-token`; no Codecov or Doppler is configured).
 * Security job: `actions: read` (read-only; Semgrep and CodeQL read their own workflow run through the Actions API and fail with "Resource not accessible by integration" without it), `contents: read`, `security-events: write` (the code-scanning uploads), `pull-requests: write` (the dependency-review summary) and `id-token: write`
   (declared by the Snyk and Scorecard jobs, which are off here; a called workflow that asks for more than its caller grants fails to start).
 * Gate job: no permissions.

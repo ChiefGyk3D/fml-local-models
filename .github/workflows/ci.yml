@@ -41,9 +41,9 @@ jobs:
       pull-requests: write
       id-token: write
     with:
-      # "false" while the repository is private (no GitHub Advanced Security, so the code-scanning upload cannot work).
-      # The maintainer flips this to "true" when the repository is made public. See docs/CI.md.
-      advanced-security: "false"
+      # "true" now that the repository is public (CodeQL and dependency review need a public repository or GitHub Advanced Security).
+      # It was "false" while the repository was private. See docs/CI.md.
+      advanced-security: "true"
       # standard library only: there is no requirements file to audit
       pip-audit-requirements: ""
 

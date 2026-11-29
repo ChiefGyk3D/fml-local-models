@@ -18,13 +18,14 @@ The workflow holds no secret and passes none. Permissions: the top level grants 
 Accepted residual: over-granted permissions. The reusable workflows declare `pull-requests: write` and `id-token: write` on jobs that the caller's inputs switch off
 (dependency review while `advanced-security` is `"false"`; the Snyk and Scorecard jobs always), and a caller must grant every permission a called job requests, or
 the whole workflow fails to start. So the security job holds two permissions that no enabled job uses. The real fix belongs in the reusable workflows (declare
-permissions per job, so a disabled job asks for nothing) and is tracked as issue 227 in the repository that hosts those workflows. The trade-off: the scans run, at the cost of those two unused
+permissions per job, so a disabled job asks for nothing) and is tracked in the maintainer's own tracker. The trade-off: the scans run, at the cost of those two unused
 grants; no secret is passed, the top level grants nothing, and the other three permissions are read-only or needed by the code-scanning upload. `tests/test_repo_hygiene.py` compares
 the permission set in `ci.yml` with this list, so any change is a deliberate edit of both.
 
 Needs a public repository or a paid feature: CodeQL and dependency review use GitHub code scanning and dependency graph, which are free for a public repository
-and need GitHub Advanced Security for a private one. While the repository is private the caller passes `advanced-security: "false"` (CodeQL and dependency review
-are then skipped; gitleaks and Semgrep still run and fail on a finding but do not upload SARIF). The maintainer changes it to `"true"` when the repository is made public.
+and need GitHub Advanced Security for a private one. This repository is public, so the caller passes `advanced-security: "true"` and CodeQL and dependency review run.
+If you fork it into a private repository without Advanced Security, change the input to `"false"` (CodeQL and dependency review are then skipped; gitleaks and
+Semgrep still run and fail on a finding but do not upload SARIF).
 
 `.gitleaksignore` holds one fingerprint (`commit:file:rule:line`) for a historical test string that is gone from the tree (a synthetic sentence assigned to a
 variable named `secret`, which tripped the generic-api-key rule). The tests keep synthetic text in neutrally named variables (`body`, `text`, `sample`) so the scan has nothing to match.

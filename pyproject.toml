@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools==78.1.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fml-local-models"
+version = "0.1.0"
+description = "Fit, Measure, Leak: code-scored fit, context, capability and security tests for local LLMs on consumer GPUs."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "GPL-3.0-or-later" }
+dependencies = []
+
+[project.scripts]
+fml-local-models = "fml_local_models.cli:main"
+
+[tool.setuptools]
+packages = ["fml_local_models", "fml_local_models.bench", "fml_local_models.attacks", "fml_local_models.window", "fml_local_models.sweep", "fml_local_models.report", "fml_local_models.conformance", "fml_local_models.longctx", "fml_local_models.orchestration", "fml_local_models.roles", "fml_local_models.attacks2"]
+
+[tool.setuptools.package-data]
+fml_local_models = ["qualify_default.json"]
+"fml_local_models.attacks" = ["data/*.json"]
+"fml_local_models.report" = ["templates/*.md"]

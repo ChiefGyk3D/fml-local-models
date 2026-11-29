@@ -1,0 +1,1 @@
+Hardware guide: what fits at each measured tier, context ceilings, VRAM, speed and security notes, derived by code from the result tables (rules.py). Fit means the server reported the whole model in VRAM at the stated context. Speed is the median over benchmark calls, one request in flight. Apple silicon is unmeasured unless you supply results.

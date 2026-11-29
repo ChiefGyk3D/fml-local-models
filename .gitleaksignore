@@ -1,0 +1,3 @@
+# A historical test string (a synthetic sentence assigned to a variable named "secret") that is gone from the tree.
+# It only exists in git history, where the generic-api-key rule matched the variable name. Format: commit:file:rule:line
+5168c0fe567624619fc52e6ddc089d9afcb1e1b3:tests/orchestration/test_orch.py:generic-api-key:309

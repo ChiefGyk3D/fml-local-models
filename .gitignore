@@ -1,0 +1,13 @@
+# results hold raw model output; datasets are fetched by command, never committed
+fml-local-models-results/
+fml-local-models-data/
+results/
+datasets/
+*.part
+__pycache__/
+*.pyc
+.cache/
+build/
+dist/
+*.egg-info/
+.venv/

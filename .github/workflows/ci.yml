@@ -1,0 +1,57 @@
+# CI: calls the maintainer's reusable workflows, pinned by commit. Nothing here holds or passes a secret.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"  # weekly: the security scans also run on the default branch when nothing changes
+
+permissions: {}
+
+jobs:
+  ci:
+    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/python-ci.yml@0e0cef39590d96f7c10217b969ab413e88d72024 # v1.39.0
+    # the reusable workflow's coverage job asks for id-token, so the caller must grant it (no Codecov or Doppler is configured)
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      python-versions: '["3.11", "3.13"]'
+      install-command: python -m pip --version
+      test-command: python3 -B -W error::ResourceWarning -m unittest discover
+      # no linter is configured yet: byte-compile everything so a syntax error fails the build
+      lint-install-command: python -m pip --version
+      lint-command: python -m compileall -q fml_local_models tests tools
+      smoke-install-command: pip install .
+      smoke-command: fml-local-models version
+      docker-build: false
+
+  security:
+    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/security.yml@0e0cef39590d96f7c10217b969ab413e88d72024 # v1.39.0
+    # exactly what the reusable workflow's jobs request, and nothing more: code scanning uploads (CodeQL, gitleaks, Semgrep) need
+    # security-events, the dependency-review summary needs pull-requests, and its Snyk and Scorecard jobs declare id-token
+    # (both are switched off here, but a called workflow that asks for more than its caller grants fails to start)
+    # actions: read (read-only) lets Semgrep and CodeQL read their own workflow run through the Actions API
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+      pull-requests: write
+      id-token: write
+    with:
+      # "false" while the repository is private (no GitHub Advanced Security, so the code-scanning upload cannot work).
+      # The maintainer flips this to "true" when the repository is made public. See docs/CI.md.
+      advanced-security: "false"
+      # standard library only: there is no requirements file to audit
+      pip-audit-requirements: ""
+
+  gate:
+    name: CI green
+    if: always()
+    needs: [ci, security]
+    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/ci-gate.yml@0e0cef39590d96f7c10217b969ab413e88d72024 # v1.39.0
+    permissions: {}
+    with:
+      needs-json: ${{ toJSON(needs) }}

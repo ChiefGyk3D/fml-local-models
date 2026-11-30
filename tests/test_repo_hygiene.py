@@ -199,7 +199,7 @@ class Workflows(unittest.TestCase):
         self.assertIn("ci-gate.yml@", files["ci.yml"])
         self.assertIn("security.yml@", files["ci.yml"])
         self.assertIn("needs: [ci, security]", files["ci.yml"])  # the CI green gate depends on the security job
-        self.assertEqual(uses_total, 3)
+        self.assertEqual(uses_total, 4)
         self.assertIn("permissions: {}", files["ci.yml"])
         self.assertIn("      actions: read\n", files["ci.yml"])  # the security scans read their own workflow run
 

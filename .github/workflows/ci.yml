@@ -30,7 +30,7 @@ jobs:
       docker-build: false
 
   security:
-    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/security.yml@fec44540523f39f3432f216d4f409c447d663d36 # v1.42.0
+    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/security.yml@b277b4832b81bd8c89caeb060c529d5f9bcf8ef0 # v1.44.0
     # exactly what the reusable workflow's jobs request, and nothing more: code scanning uploads (CodeQL, gitleaks, Semgrep) need
     # security-events, the dependency-review summary needs pull-requests, and its Snyk and Scorecard jobs declare id-token
     # (both are switched off here, but a called workflow that asks for more than its caller grants fails to start)
